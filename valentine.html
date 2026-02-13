@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="valentine">
+
+    <h1>💖 Will You Be My Valentine? 💖</h1>
+    <p>Click below to say YES! 😄</p>
+
+  <div class="btn-row">
+        <button class="yes" id="yesBtn">YES ❤️</button>
+        <button id="runBtn">No 😜</button>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span id="closeBtn">&times;</span>
+            <h1>Happy valentines day to my forver cute hubby ga😘 </h1> 
+        </div>
+    </div>
+
+
+    <script>
+        const btn = document.getElementById("runBtn");
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        btn.addEventListener("mouseover", moveButton);
+        btn.addEventListener("touchstart", moveButton);
+
+        
+        // Show popup on YES click
+        yesBtn.addEventListener("click", () => {
+            popup.classList.add("show");
+        });
+
+        // Close popup
+        closeBtn.addEventListener("click", () => {
+            popup.classList.remove("show");
+        });
+
+        // Close popup if clicking outside content
+        window.addEventListener("click", (e) => {
+            if (e.target === popup) {
+                popup.classList.remove("show");
+            }
+        });
+    </script>
+</body>
+</html>

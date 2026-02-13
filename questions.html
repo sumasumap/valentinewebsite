@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Webpage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class ="home_bg" >
+    <h1>Welcome bava garu</h1>
+    <p>from ni mardhal pilla ❤️</p>
+
+    <!-- Runaway Button -->
+    <!--  <button id="runBtn">Click Me 😜</button> -->
+
+    <!-- Question Box -->
+    <div class="box">
+        <h2>correct ga answer chestha gift isthe 💌</h2>
+        <p>1. manam kalisi chesina fisrt memory yenti 😜?</p>
+        <input id="q1" type="text">
+        <p>2. ok chepina roju 📅?</p>
+        <input id="q2" type="date">
+        <p>3. incase manaki papa pudithe oka peru pedadhamu ani chepinti , yenti adhi 👶?</p>
+        <input id="q3" type="text">
+        <br>
+        <button onclick="checkAnswers()">Submit</button>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        const btn = document.getElementById("runBtn");
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        btn.addEventListener("mouseover", moveButton);
+        btn.addEventListener("touchstart", moveButton);
+
+        function checkAnswers() {
+            const a1 = document.getElementById("q1").value.toLowerCase();
+            const a2 = document.getElementById("q2").value;
+            const a3 = document.getElementById("q3").value.toLowerCase();
+
+            if (a1 === "kiss" && a2 === "2023-08-14" && a3 === "ahana") {
+                document.getElementById("result").innerText = "Aww correct answers ❤️";
+                window.location.href = "valentine.html";
+            } else {
+                document.getElementById("result").innerText = "Wrong answers 😤 dengey pulka !";
+                //window.location.href = "valentine.html"; // need to remove this line 
+
+            }
+        }
+    </script>
+
+</body>
+</html>
+`
